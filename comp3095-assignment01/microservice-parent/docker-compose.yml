@@ -1,0 +1,70 @@
+# --------------------------------------------------
+# Commands to run this compose file:
+#     - docker-compose -p comp3095-integrated -f docker-compose.yml up -d
+#     This command will start the containers in detached mode (-d) without rebuilding the images (if they already exist)
+#
+#     - docker-compose -p comp3095-integrated -f docker-compose.yml up -d --build
+#     This command force the rebuild of images, even if the images already exist
+# ------------------------------------------------
+
+services:
+
+  wellness-resource-service:
+    image: wellness-service
+    ports:
+      - "8082:8082"
+    build:
+      context: ./wellness-resource-service
+      dockerfile: ./Dockerfile
+    container_name: wellness-service
+    environment:
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://postgres-wellness:5432/wellness-service
+      - SPRING_DATASOURCE_USERNAME=admin
+      - SPRING_DATASOURCE_PASSWORD=password
+      - SPRING_JPA_HIBERNATE_DDL_AUTO=none
+      - SPRING_PROFILES_ACTIVE=docker
+    depends_on:
+      - postgres-wellness
+    networks:
+      - spring
+
+  postgres-wellness:
+    container_name: postgres-wellness
+    image: postgres
+    environment:
+      POSTGRES_DB: wellness-service
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: password
+      PGDATA: /data/postgres
+    volumes:
+      - ./docker/integrated/postgres/wellness/data:/data/postgres   # mount the database
+      - ./docker/integrated/postgres/wellness/init/init.sql:/docker-entrypoint-initdb.d/init.sql  # mount the init.sql script
+    ports:
+      - "5432:5432"
+    networks:
+      - spring
+
+  mongodb:
+    image: mongo:latest
+    ports:
+      - "27017:27017"
+    container_name: mongodb
+    environment:
+      - MONGO_INITDB_ROOT_USERNAME=admin
+      - MONGO_INITDB_ROOT_PASSWORD=password
+    volumes:
+      - ./docker/integrated/mongo/data/products:/data/db
+      - ./docker/integrated/mongo/init/mongo-init.js:/docker-entrypoint-initdb.d/mongo-init.js
+    command: mongod --auth
+    networks:
+      - spring
+
+
+# Optional volumes section for persisting data
+volumes:
+  mongo-db:
+    driver: local  # Use local driver from persisting data on the host machine
+
+networks:
+  spring:
+    driver: bridge   #Bridge network allows isolated communication between containers
