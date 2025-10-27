@@ -18,9 +18,14 @@ RUN mkdir /app
 
 COPY --from=builder /home/gradle/src/build/libs/*.jar /app/wellness-resource-service.jar
 
+# Entrypoint script to wait for postgres service
+COPY entrypoint.sh /entrypoint.sh
+RUN chmod +x /entrypoint.sh
+
 ENV POSTGRES_USER=admin \
     POSTGRES_PASSWORD=password
 
 EXPOSE 8082
 
-ENTRYPOINT ["java", "-jar", "/app/wellness-resource-service.jar"]
+ENTRYPOINT ["/entrypoint.sh"]
+#ENTRYPOINT ["java", "-jar", "/app/wellness-resource-service.jar"]
