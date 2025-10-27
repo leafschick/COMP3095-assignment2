@@ -6,8 +6,8 @@ build/
 !**/src/test/**/build/
 
 # Ignore database data folders
-./microservice-parent/docker/integrated/mongo/data
-./microservice-parent/docker/integrated/wellness/data
+microservice-parent/docker/integrated/mongo/data/
+microservice-parent/docker/integrated/wellness/data/
 
 ### STS ###
 .apt_generated
