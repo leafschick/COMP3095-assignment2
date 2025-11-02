@@ -4,7 +4,7 @@ import jakarta.persistence.*;
 import lombok.*;
 
 @Entity
-@Table(name="t_wellness-resource")
+@Table(name="wellness_resource")
 @Getter
 @Setter
 @AllArgsConstructor
