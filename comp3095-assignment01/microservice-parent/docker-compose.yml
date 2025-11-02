@@ -28,8 +28,12 @@ services:
       POSTGRES_PASSWORD: password
       PGDATA: /data/postgres
     volumes:
-      - ./docker/integrated/postgres/wellness/data:/data/postgres   # mount the database
-      - ./docker/integrated/postgres/wellness/init/init.sql:/docker-entrypoint-initdb.d/init.sql  # mount the init.sql script
+      # Mount database
+      - ./docker/integrated/postgres/data:/data/postgres
+      # Wellness Init
+      - ./docker/integrated/postgres/wellness/init/01-wellness-init.sql:/docker-entrypoint-initdb.d/01-wellness-init.sql  # mount the init script
+      # Event Init
+      - ./docker/integrated/postgres/event/init/02-event-init.sql:/docker-entrypoint-initdb.d/02-event-init.sql
     ports:
       - "5432:5432"
     networks:
@@ -47,6 +51,25 @@ services:
       SPRING_PROFILES_ACTIVE: docker
     depends_on:
       - mongodb
+    networks:
+      - spring
+
+  event-service:
+    image: event-service
+    ports:
+      - "8083:8083"
+    build:
+      context: ./event-service
+      dockerfile: ./Dockerfile
+    container_name: event-service
+    environment:
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://postgres:5432/event-service
+      - SPRING_DATASOURCE_USERNAME=admin
+      - SPRING_DATASOURCE_PASSWORD=password
+      - SPRING_JPA_HIBERNATE_DDL_AUTO=none
+      - SPRING_PROFILES_ACTIVE=docker
+    depends_on:
+      - postgres
     networks:
       - spring
 
