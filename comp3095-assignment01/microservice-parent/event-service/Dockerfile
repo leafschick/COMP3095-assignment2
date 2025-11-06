@@ -12,7 +12,10 @@ RUN ./gradlew build -x test
 # ------
 # Package Stage
 # ------
-FROM openjdk:21-jdk
+#FROM openjdk:21-jdk
+FROM eclipse-temurin:21-jdk
+
+RUN apt-get update && apt-get install -y postgresql-client && rm -rf /var/lib/apt/lists/*
 
 RUN mkdir /app
 

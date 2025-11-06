@@ -1,22 +1,31 @@
 package ca.gbc.comp3095.wellnessresourceservice.controller;
 
 import ca.gbc.comp3095.wellnessresourceservice.dto.WellnessResourceRequest;
+import ca.gbc.comp3095.wellnessresourceservice.dto.WellnessResourceResponse;
 import ca.gbc.comp3095.wellnessresourceservice.service.WellnessResourceService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController
 @RequestMapping("/api/wellness")
 @RequiredArgsConstructor
 public class WellnessResourceController {
+
     private final WellnessResourceService _wrService;
 
-    // Test if it works
     @GetMapping
-    public ResponseEntity<String> getResponse() {
-        return ResponseEntity.ok("OK");
+    @ResponseStatus(HttpStatus.OK)
+    public List<WellnessResourceResponse> getResources() {
+        return _wrService.getResources();
+    }
+
+    @GetMapping("/{id}")
+    @ResponseStatus(HttpStatus.OK)
+    public WellnessResourceResponse getResourceById(@PathVariable Long id) {
+        return _wrService.getResourceById(id);
     }
 
     @PostMapping
@@ -26,5 +35,12 @@ public class WellnessResourceController {
 
         return "Resource created successfully";
     }
+
+    @PutMapping("/{id}")
+    @ResponseStatus(HttpStatus.OK)
+    public WellnessResourceResponse updateResource(@PathVariable Long id, @RequestBody WellnessResourceRequest resource) {
+        return _wrService.updateResource(resource, id);
+    }
+
 
 }

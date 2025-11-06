@@ -1,6 +1,7 @@
 #!/bin/sh
-# Wait for Postgres TCP port to be open
-while ! (echo > /dev/tcp/postgres/5432) 2>/dev/null; do
+
+# Wait for Postgres to be ready using pg_isready
+until pg_isready -h postgres -p 5432 -U "$POSTGRES_USER" > /dev/null 2>&1; do
   echo "Waiting for Postgres..."
   sleep 2
 done

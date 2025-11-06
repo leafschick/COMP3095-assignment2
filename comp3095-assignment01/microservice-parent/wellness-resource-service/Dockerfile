@@ -12,7 +12,10 @@ RUN ./gradlew build -x test
 # ------
 # Package Stage
 # ------
-FROM openjdk:21-jdk
+#FROM openjdk:21
+FROM eclipse-temurin:21-jdk
+
+RUN apt-get update && apt-get install -y postgresql-client && rm -rf /var/lib/apt/lists/*
 
 RUN mkdir /app
 
@@ -28,4 +31,3 @@ ENV POSTGRES_USER=admin \
 EXPOSE 8082
 
 ENTRYPOINT ["/entrypoint.sh"]
-#ENTRYPOINT ["java", "-jar", "/app/wellness-resource-service.jar"]

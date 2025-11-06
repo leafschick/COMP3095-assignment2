@@ -12,7 +12,8 @@ RUN ./gradlew build -x test
 # ------
 # Package Stage
 # ------
-FROM openjdk:21-jdk
+#FROM openjdk:21-jdk
+FROM eclipse-temurin:21-jdk
 
 RUN mkdir /app
 
