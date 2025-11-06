@@ -1,8 +1,6 @@
 package ca.gbc.comp3095.goaltrackingservice.controller;
 
 import ca.gbc.comp3095.goaltrackingservice.dto.GoalTrackingResponse;
-import ca.gbc.comp3095.goaltrackingservice.model.GoalTrackingModel;
-import ca.gbc.comp3095.goaltrackingservice.repository.GoalTrackingRepository;
 import ca.gbc.comp3095.goaltrackingservice.service.GoalTrackingService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
