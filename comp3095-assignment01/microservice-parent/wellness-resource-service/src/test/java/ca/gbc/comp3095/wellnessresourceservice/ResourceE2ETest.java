@@ -11,7 +11,7 @@ import org.springframework.boot.testcontainers.service.connection.ServiceConnect
 import org.springframework.http.HttpStatus;
 import org.springframework.test.context.DynamicPropertyRegistry;
 import org.springframework.test.context.DynamicPropertySource;
-import org.springframework.test.context.ActiveProfiles;   // <--- make sure this import exists
+import org.springframework.test.context.ActiveProfiles;
 import org.testcontainers.containers.PostgreSQLContainer;
 import org.testcontainers.utility.DockerImageName;
 
@@ -20,7 +20,7 @@ import java.util.List;
 import static io.restassured.RestAssured.given;
 
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
-@ActiveProfiles("test")   // <--- run app with "test" profile
+@ActiveProfiles("test")
 class ResourceE2ETest {
 
     @ServiceConnection
@@ -93,7 +93,7 @@ class ResourceE2ETest {
         }
     }
 
-    // ---------- Tests ----------
+
     @Test
     void fullCrud_plusFilters_endToEnd() {
         Long id1 = create("Mindfulness Basics", "Intro", "mindfulness", "https://example.org/mind");
