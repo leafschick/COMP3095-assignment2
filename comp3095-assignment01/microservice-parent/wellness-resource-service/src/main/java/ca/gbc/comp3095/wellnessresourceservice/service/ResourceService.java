@@ -1,15 +1,22 @@
-package ca.gbc.comp3095.assignment.service;
+package ca.gbc.comp3095.wellnessresourceservice.service;
 
-import ca.gbc.comp3095.assignment.dto.*;
+import ca.gbc.comp3095.wellnessresourceservice.dto.ResourceRequest;
+import ca.gbc.comp3095.wellnessresourceservice.dto.WellnessResourceResponse;
 
 import java.util.List;
 
 public interface ResourceService {
-    ResourceResponse create(ResourceRequest req);
-    List<ResourceResponse> listAll();
-    ResourceResponse get(Long id);
-    ResourceResponse update(Long id, ResourceRequest req);
+    WellnessResourceResponse create(ResourceRequest req);
+
+    List<WellnessResourceResponse> listAll();
+
+    WellnessResourceResponse get(Long id);
+
+    WellnessResourceResponse update(Long id, ResourceRequest req);
+
     void delete(Long id);
-    List<ResourceResponse> byCategory(String categoryName);
-    List<ResourceResponse> search(String q);
+
+    List<WellnessResourceResponse> byCategory(String categoryName);
+
+    List<WellnessResourceResponse> search(String q);
 }
