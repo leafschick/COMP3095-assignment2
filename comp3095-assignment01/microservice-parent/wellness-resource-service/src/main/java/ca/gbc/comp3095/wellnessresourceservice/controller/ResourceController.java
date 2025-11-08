@@ -1,8 +1,8 @@
-ca.gbc.comp3095.assignment.controller;
+package ca.gbc.comp3095.wellnessresourceservice.controller;
 
-import ca.gbc.comp3095.assignment.dto.ResourceRequest;
-import ca.gbc.comp3095.assignment.dto.ResourceResponse;
-import ca.gbc.comp3095.assignment.service.ResourceService;
+import ca.gbc.comp3095.wellnessresourceservice.dto.*;
+import ca.gbc.comp3095.wellnessresourceservice.model.*;
+import ca.gbc.comp3095.wellnessresourceservice.service.*;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -12,29 +12,32 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/resources")
-@RequiredArgsConstructor
+@RequestMapping("/api/wellness")
 public class ResourceController {
 
     private final ResourceService svc;
 
+    public ResourceController(ResourceService svc) {
+        this.svc = svc;
+    }
+
     @PostMapping
-    public ResponseEntity<ResourceResponse> create(@Valid @RequestBody ResourceRequest req) {
+    public ResponseEntity<WellnessResourceResponse> create(@Valid @RequestBody ResourceRequest req) {
         return new ResponseEntity<>(svc.create(req), HttpStatus.CREATED);
     }
 
     @GetMapping
-    public List<ResourceResponse> list() {
+    public List<WellnessResourceResponse> list() {
         return svc.listAll();
     }
 
     @GetMapping("/{id}")
-    public ResourceResponse get(@PathVariable Long id) {
+    public WellnessResourceResponse get(@PathVariable Long id) {
         return svc.get(id);
     }
 
     @PutMapping("/{id}")
-    public ResourceResponse update(@PathVariable Long id, @Valid @RequestBody ResourceRequest req) {
+    public WellnessResourceResponse update(@PathVariable Long id, @Valid @RequestBody ResourceRequest req) {
         return svc.update(id, req);
     }
 
@@ -45,12 +48,12 @@ public class ResourceController {
     }
 
     @GetMapping("/category/{category}")
-    public List<ResourceResponse> byCategory(@PathVariable String category) {
+    public List<WellnessResourceResponse> byCategory(@PathVariable String category) {
         return svc.byCategory(category);
     }
 
     @GetMapping("/search")
-    public List<ResourceResponse> search(@RequestParam String q) {
+    public List<WellnessResourceResponse> search(@RequestParam String q) {
         return svc.search(q);
     }
 }
