@@ -1,17 +1,12 @@
-package ca.gbc.comp3095.assignment.service;
+package ca.gbc.comp3095.wellnessresourceservice.repository;
 
-import ca.gbc.comp3095.assignment.dto.*;
+import ca.gbc.comp3095.wellnessresourceservice.dto.Category;
+import org.springframework.data.jpa.repository.JpaRepository;
 
-import java.util.List;
+import java.util.Optional;
 
-public interface ResourceService {
-    ResourceResponse create(ResourceRequest req);
-    List<ResourceResponse> listAll();
-    ResourceResponse get(Long id);
-    ResourceResponse update(Long id, ResourceRequest req);
-    void delete(Long id);
-    List<ResourceResponse> byCategory(String categoryName);
-    List<ResourceResponse> search(String q);
+public interface CategoryRepository extends JpaRepository<Category, Long> {
+    Optional<Category> findByNameIgnoreCase(String name);
 }
 
 

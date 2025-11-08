@@ -1,26 +1,26 @@
-package ca.gbc.comp3095.assignment.repository;
+package ca.gbc.comp3095.wellnessresourceservice.repository;
 
-import ca.gbc.comp3095.assignment.model.Resource;
+import ca.gbc.comp3095.wellnessresourceservice.model.WellnessResourceModel;
 import org.springframework.data.jpa.repository.*;
 import org.springframework.data.repository.query.Param;
 
 import java.util.List;
 
-public interface ResourceRepository extends JpaRepository<Resource, Long> {
+public interface ResourceRepository extends JpaRepository<WellnessResourceModel, Long> {
 
     @Override
     @EntityGraph(attributePaths = "category")
-    List<Resource> findAll();
+    List<WellnessResourceModel> findAll();
 
     @EntityGraph(attributePaths = "category")
-    List<Resource> findByCategory_NameIgnoreCase(String categoryName);
+    List<WellnessResourceModel> findByCategory_NameIgnoreCase(String categoryName);
 
     @EntityGraph(attributePaths = "category")
     @Query("""
-       select r from Resource r
+       select r from WellnessResourceModel r
        where lower(r.title) like lower(concat('%', :q, '%'))
           or lower(r.description) like lower(concat('%', :q, '%'))
     """)
-    List<Resource> search(@Param("q") String q);
+    List<WellnessResourceModel> search(@Param("q") String q);
 }
 

@@ -1,5 +1,6 @@
-ca.gbc.comp3095.assignment.model;
+package ca.gbc.comp3095.wellnessresourceservice.model;
 
+import ca.gbc.comp3095.wellnessresourceservice.dto.Category;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
@@ -7,7 +8,7 @@ import lombok.*;
 
 @Entity
 @Table(
-        name = "resources",
+        name = "wellness_resource",
         indexes = {
                 @Index(name = "ix_resources_title", columnList = "title"),
                 @Index(name = "ix_resources_description", columnList = "description")
@@ -17,7 +18,7 @@ import lombok.*;
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
-public class Resource {
+public class WellnessResourceModel {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @JsonProperty("resourceId") // expose rubric field name in JSON

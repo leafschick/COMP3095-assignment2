@@ -1,4 +1,4 @@
-package ca.gbc.comp3095.assignment.model;
+package ca.gbc.comp3095.wellnessresourceservice.dto;
 
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
@@ -20,7 +20,11 @@ public class Category {
 
     @NotBlank
     @Column(nullable = false)
-    private String name; // e.g., counseling, mindfulness
+    private String name;
+
+    public Category(String name) {
+        this.name = name;
+    }
 }
 
 
