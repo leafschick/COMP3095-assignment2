@@ -85,6 +85,6 @@ public class EventServiceImpl implements EventService {
         }
 
         _eventRepository.delete(existingEvent.get());
-        return new ResponseEntity<>(HttpStatus.OK);
+        return new ResponseEntity<>(HttpStatus.NO_CONTENT);
     }
 }

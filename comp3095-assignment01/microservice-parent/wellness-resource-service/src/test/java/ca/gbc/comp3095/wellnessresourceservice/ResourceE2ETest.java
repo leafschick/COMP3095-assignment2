@@ -1,4 +1,4 @@
-package ca.gbc.comp3095.assignment;
+package ca.gbc.comp3095.wellnessresourceservice;
 
 import io.restassured.RestAssured;
 import io.restassured.http.ContentType;
