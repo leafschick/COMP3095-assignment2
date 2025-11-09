@@ -49,13 +49,13 @@ public class ResourceServiceImpl implements ResourceService {
     }
 
     @Override
-    @Cacheable(value = "resources:list")
+//    @Cacheable(value = "resources:list")
     public List<WellnessResourceResponse> listAll() {
         return resources.findAll().stream().map(ResourceServiceImpl::toDto).toList();
     }
 
     @Override
-    @Cacheable(value = "resources:item", key = "#id")
+//    @Cacheable(value = "resources:item", key = "#id")
     public WellnessResourceResponse get(Long id) {
         var r = resources.findById(id)
                 .orElseThrow(() -> new NoSuchElementException("Resource not found"));
@@ -63,8 +63,8 @@ public class ResourceServiceImpl implements ResourceService {
     }
 
     @Override
-    @CachePut(value = "resources:item", key = "#id")
-    @CacheEvict(value = {"resources:list","resources:byCategory","resources:search"}, allEntries = true)
+//    @CachePut(value = "resources:item", key = "#id")
+//    @CacheEvict(value = {"resources:list","resources:byCategory","resources:search"}, allEntries = true)
     public WellnessResourceResponse update(Long id, ResourceRequest req) {
         var r = resources.findById(id)
                 .orElseThrow(() -> new NoSuchElementException("Resource not found"));
@@ -76,20 +76,20 @@ public class ResourceServiceImpl implements ResourceService {
     }
 
     @Override
-    @CacheEvict(value = {"resources:list","resources:byCategory","resources:search","resources:item"}, allEntries = true)
+//    @CacheEvict(value = {"resources:list","resources:byCategory","resources:search","resources:item"}, allEntries = true)
     public void delete(Long id) {
         resources.deleteById(id);
     }
 
     @Override
-    @Cacheable(value = "resources:byCategory", key = "#categoryName.toLowerCase()")
+//    @Cacheable(value = "resources:byCategory", key = "#categoryName.toLowerCase()")
     public List<WellnessResourceResponse> byCategory(String categoryName) {
         return resources.findByCategory_NameIgnoreCase(categoryName)
                 .stream().map(ResourceServiceImpl::toDto).toList();
     }
 
     @Override
-    @Cacheable(value = "resources:search", key = "#q.toLowerCase()")
+//    @Cacheable(value = "resources:search", key = "#q.toLowerCase()")
     public List<WellnessResourceResponse> search(String q) {
         return resources.search(q).stream().map(ResourceServiceImpl::toDto).toList();
     }

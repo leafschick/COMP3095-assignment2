@@ -57,7 +57,7 @@ services:
   event-service:
     image: event-service
     ports:
-      - "8083:8083"
+      - "8085:8085"
     build:
       context: ./event-service
       dockerfile: ./Dockerfile

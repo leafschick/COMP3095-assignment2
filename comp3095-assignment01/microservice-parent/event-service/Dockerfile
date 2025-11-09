@@ -28,6 +28,6 @@ RUN chmod +x /entrypoint.sh
 ENV POSTGRES_USER=admin \
     POSTGRES_PASSWORD=password
 
-EXPOSE 8083
+EXPOSE 8085
 
 ENTRYPOINT ["/entrypoint.sh"]

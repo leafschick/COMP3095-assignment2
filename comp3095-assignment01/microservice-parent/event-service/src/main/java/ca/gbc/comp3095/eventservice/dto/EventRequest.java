@@ -1,12 +1,19 @@
 package ca.gbc.comp3095.eventservice.dto;
 
-import java.util.Date;
+import ca.gbc.comp3095.eventservice.model.Student;
+import jakarta.validation.constraints.NotBlank;
+import lombok.Data;
+
+import java.sql.Date;
 import java.util.List;
 
-public record EventRequest(
-        String title,
-        String description,
-        Date date,
-        String location,
-        int capacity,
-        List<String> registeredStudents ) { }
+@Data
+public class EventRequest {
+    @NotBlank private Long id;
+    @NotBlank private String title;
+    @NotBlank private String description;
+    @NotBlank private Date date;
+    @NotBlank private String location;
+    @NotBlank private int capacity;
+    @NotBlank private List<Student> registeredStudents;
+}
