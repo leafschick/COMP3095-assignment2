@@ -1,0 +1,179 @@
+version: "3.9"
+
+services:
+  api-gateway:
+    image: api-gateway
+    build:
+      context: ./api-gateway
+      dockerfile: ./Dockerfile
+    container_name: comp3095-api-gateway-01
+    ports:
+      - "9000:9000"
+    environment:
+      - SPRING_PROFILES_ACTIVE=docker
+    depends_on:
+      - goal-tracking-service
+      - event-service
+      - wellness-resource-service
+      - keycloak
+    networks:
+      - spring
+
+  wellness-resource-service:
+    image: wellness-service
+    build:
+      context: ./wellness-resource-service
+      dockerfile: ./Dockerfile
+    container_name: wellness-service
+    ports:
+      - "8082:8082"
+    environment:
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://postgres:5432/wellness-service
+      - SPRING_DATASOURCE_USERNAME=admin
+      - SPRING_DATASOURCE_PASSWORD=password
+      - SPRING_JPA_HIBERNATE_DDL_AUTO=none
+      - SPRING_PROFILES_ACTIVE=docker
+    depends_on:
+      - postgres
+      - kafka
+      - schema-registry
+    networks:
+      - spring
+
+  postgres:
+    container_name: postgres
+    image: postgres
+    environment:
+      POSTGRES_DB: postgres
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: password
+      PGDATA: /data/postgres
+    volumes:
+      - ./docker/integrated/postgres/data:/data/postgres
+      - ./docker/integrated/postgres/wellness/init/01-wellness-init.sql:/docker-entrypoint-initdb.d/01-wellness-init.sql
+      - ./docker/integrated/postgres/event/init/02-event-init.sql:/docker-entrypoint-initdb.d/02-event-init.sql
+    ports:
+      - "5432:5432"
+    networks:
+      - spring
+
+  goal-tracking-service:
+    image: goal-tracking-service
+    build:
+      context: ./goal-tracking-service
+      dockerfile: ./Dockerfile
+    container_name: goal-tracking-service
+    ports:
+      - "8081:8081"
+    environment:
+      - SPRING_PROFILES_ACTIVE=docker
+    depends_on:
+      - mongodb
+      - kafka
+      - schema-registry
+    networks:
+      - spring
+
+  event-service:
+    image: event-service
+    build:
+      context: ./event-service
+      dockerfile: ./Dockerfile
+    container_name: event-service
+    ports:
+      - "8085:8085"
+    environment:
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://postgres:5432/event-service
+      - SPRING_DATASOURCE_USERNAME=admin
+      - SPRING_DATASOURCE_PASSWORD=password
+      - SPRING_JPA_HIBERNATE_DDL_AUTO=none
+      - SPRING_PROFILES_ACTIVE=docker
+    depends_on:
+      - postgres
+      - kafka
+      - schema-registry
+    networks:
+      - spring
+
+  mongodb:
+    image: mongo:latest
+    container_name: comp3095-mongodb-01
+    ports:
+      - "27017:27017"
+    environment:
+      - MONGO_INITDB_ROOT_USERNAME=admin
+      - MONGO_INITDB_ROOT_PASSWORD=password
+    volumes:
+      - ./docker/integrated/mongo/data/products:/data/db
+      - ./docker/integrated/mongo/init/mongo-init.js:/docker-entrypoint-initdb.d/mongo-init.js
+    command: mongod --auth
+    networks:
+      - spring
+
+
+  keycloak:
+    image: quay.io/keycloak/keycloak:25.0.6
+    container_name: comp3095-keycloak-01
+    command:
+      - start-dev
+      - --http-port=8090
+    environment:
+      - KEYCLOAK_ADMIN=admin
+      - KEYCLOAK_ADMIN_PASSWORD=admin
+    ports:
+      - "8090:8090"
+    networks:
+      - spring
+
+
+  zookeeper:
+    image: confluentinc/cp-zookeeper:7.7.0
+    container_name: comp3095-zookeeper-01
+    environment:
+      ZOOKEEPER_CLIENT_PORT: 2181
+      ZOOKEEPER_TICK_TIME: 2000
+    ports:
+      - "2181:2181"
+    networks:
+      - spring
+
+
+  kafka:
+    image: confluentinc/cp-kafka:7.7.0
+    container_name: comp3095-kafka-01
+    depends_on:
+      - zookeeper
+    ports:
+      - "9092:9092"
+    environment:
+      KAFKA_BROKER_ID: 1
+      KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+    networks:
+      - spring
+
+
+  schema-registry:
+    image: confluentinc/cp-schema-registry:7.7.0
+    container_name: comp3095-schema-registry-01
+    depends_on:
+      - kafka
+    ports:
+      - "8083:8081"
+    environment:
+      SCHEMA_REGISTRY_HOST_NAME: schema-registry
+      SCHEMA_REGISTRY_KAFKASTORE_BOOTSTRAP_SERVERS: PLAINTEXT://kafka:9092
+      SCHEMA_REGISTRY_COMPATIBILITY_LEVEL: BACKWARD
+    networks:
+      - spring
+
+volumes:
+  mongo-db:
+    driver: local
+
+networks:
+  spring:
+    driver: bridge
+
