@@ -18,5 +18,8 @@ public interface EventService {
 
     ResponseEntity<Void> deleteEvent(Long id);
 
-//    public EventResponse registerStudent(EventRequest eventRequest, Student student);
+    EventResponse registerStudent(Long eventId, Long studentId);
+
+    List<Student> getStudentsForEvent(Long eventId);
 }
+

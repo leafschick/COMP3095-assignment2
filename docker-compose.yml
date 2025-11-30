@@ -169,6 +169,14 @@ services:
     networks:
       - spring
 
+  redis:
+    image: redis:7
+    container_name: comp3095-redis-01
+    ports:
+      - "6379:6379"
+    networks:
+      - spring
+
 volumes:
   mongo-db:
     driver: local

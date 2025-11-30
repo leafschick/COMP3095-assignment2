@@ -2,6 +2,7 @@ package ca.gbc.comp3095.eventservice.controller;
 
 import ca.gbc.comp3095.eventservice.dto.EventRequest;
 import ca.gbc.comp3095.eventservice.dto.EventResponse;
+import ca.gbc.comp3095.eventservice.model.Student;
 import ca.gbc.comp3095.eventservice.service.EventService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -45,4 +46,20 @@ public class EventServiceController {
         return eventService.deleteEvent(id);
     }
 
+
+    @PostMapping("/{eventId}/register")
+    public ResponseEntity<EventResponse> registerStudentForEvent(
+            @PathVariable Long eventId,
+            @RequestParam Long studentId
+    ) {
+        EventResponse updated = eventService.registerStudent(eventId, studentId);
+        return ResponseEntity.ok(updated);
+    }
+
+
+    @GetMapping("/{eventId}/students")
+    public ResponseEntity<List<Student>> getStudentsForEvent(@PathVariable Long eventId) {
+        List<Student> students = eventService.getStudentsForEvent(eventId);
+        return ResponseEntity.ok(students);
+    }
 }

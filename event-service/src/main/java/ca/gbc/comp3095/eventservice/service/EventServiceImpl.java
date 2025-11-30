@@ -3,7 +3,9 @@ package ca.gbc.comp3095.eventservice.service;
 import ca.gbc.comp3095.eventservice.dto.EventRequest;
 import ca.gbc.comp3095.eventservice.dto.EventResponse;
 import ca.gbc.comp3095.eventservice.model.EventModel;
+import ca.gbc.comp3095.eventservice.model.Student;
 import ca.gbc.comp3095.eventservice.repository.EventRepository;
+import ca.gbc.comp3095.eventservice.repository.StudentRepository;
 import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -11,6 +13,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.NoSuchElementException;
 
@@ -18,7 +21,9 @@ import java.util.NoSuchElementException;
 @Slf4j
 @RequiredArgsConstructor
 public class EventServiceImpl implements EventService {
+
     private final EventRepository _eventRepository;
+    private final StudentRepository studentRepository;
 
     private static EventResponse toDto(EventModel e) {
         return new EventResponse(
@@ -86,5 +91,37 @@ public class EventServiceImpl implements EventService {
 
         _eventRepository.delete(existingEvent.get());
         return new ResponseEntity<>(HttpStatus.NO_CONTENT);
+    }
+
+
+    @Override
+    public EventResponse registerStudent(Long eventId, Long studentId) {
+        EventModel event = _eventRepository.findById(eventId)
+                .orElseThrow(() -> new EntityNotFoundException("Event not found with id " + eventId));
+
+        Student student = studentRepository.findById(studentId)
+                .orElseThrow(() -> new EntityNotFoundException("Student not found with id " + studentId));
+
+        if (event.getStudents() == null) {
+            event.setStudents(new ArrayList<>());
+        }
+        if (!event.getStudents().contains(student)) {
+            event.getStudents().add(student);
+        }
+
+        EventModel saved = _eventRepository.save(event);
+        return toDto(saved);
+    }
+
+
+    @Override
+    public List<Student> getStudentsForEvent(Long eventId) {
+        EventModel event = _eventRepository.findById(eventId)
+                .orElseThrow(() -> new EntityNotFoundException("Event not found with id " + eventId));
+
+        if (event.getStudents() == null) {
+            return List.of();
+        }
+        return event.getStudents();
     }
 }
