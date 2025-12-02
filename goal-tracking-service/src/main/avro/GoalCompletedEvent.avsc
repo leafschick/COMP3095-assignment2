@@ -1,0 +1,12 @@
+{
+  "type": "record",
+  "name": "GoalCompletedEvent",
+  "namespace": "ca.gbc.comp3095.events",
+  "fields": [
+    { "name": "goalId",      "type": "string" },
+    { "name": "studentId",   "type": "string" },
+    { "name": "title",       "type": "string" },
+    { "name": "category",    "type": "string" },
+    { "name": "completedAt", "type": "string" }
+  ]
+}
